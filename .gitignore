@@ -3,3 +3,5 @@
 
 # miscellaneous files
 miscFiles/
+.idea/
+__pycache__

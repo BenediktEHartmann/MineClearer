@@ -2,8 +2,8 @@ import record.screenRecorder as screenRecorder
 
 def main():
     recorder = screenRecorder.ScreenRecorder()
-    recorder.record()
-    pass
+    img = recorder.recordGame(dispImg = True)
+
 
 if __name__ == '__main__':
     main()

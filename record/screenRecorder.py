@@ -5,24 +5,27 @@ import numpy as np
 class ScreenRecorder:
     def __init__(self):
         self.screen_size = pyautogui.size()
-        self.fps = 60.0
-        self.codec = cv2.VideoWriter_fourcc(*'XVID')
-        self.out = cv2.VideoWriter('output.avi', self.codec, self.fps, self.screen_size)
-        self.filename = 'Recording.avi'
 
-    def record(self):
-        cv2.namedWindow("Live", cv2.WINDOW_NORMAL)
-        cv2.resizeWindow("Live", 480, 720)
+    def recordGame(self, dispImg = False):
 
-        while True:
-            # limited to main screen
-            img = pyautogui.screenshot(region=(0, 0, self.screen_size.width, self.screen_size.height))
-            frame = np.array(img)
-            frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-            self.out.write(frame)
+        # takes a screenshot of the main screen in RGB colors
+        img = pyautogui.screenshot(region=(0, 0, self.screen_size.width, self.screen_size.height))
+        frame = np.array(img)
+
+        # creating a mask for the green color
+        hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+        mask = cv2.inRange(hsv, (76, 40, 40), (80, 255, 255))
+
+        # convert the frame to RGB colors
+        frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        if dispImg:
+            cv2.namedWindow("Live", cv2.WINDOW_NORMAL)
+            cv2.resizeWindow("Live", 480, 720)
             cv2.imshow("Live", frame)
-            if cv2.waitKey(1) == ord('q'):
-                break
+            cv2.imshow("Mask", mask)
+            cv2.waitKey(0)
+            cv2.destroyAllWindows()
 
-        self.out.release()
-        cv2.destroyAllWindows()
+
+
+        return frame
