@@ -6,7 +6,7 @@ class ScreenRecorder:
     def __init__(self):
         self.screen_size = pyautogui.size()
 
-    def recordGame(self, dispImg = False, difficulty = None):
+    def recordGame(self, dispImg = False):
 
         # takes a screenshot of the main screen in RGB colors
         img = pyautogui.screenshot(region=(0, 0, self.screen_size.width, self.screen_size.height))
@@ -32,27 +32,22 @@ class ScreenRecorder:
         # take the dimensions of the largest contour
         x,y,w,h = contours[0]
 
-        print(x, y, w, h)
-
         # calculate tile dimensions based on difficulty level
-        if difficulty == "Einfach":
+        if w < 500 and h < 400:
             # number of tiles in width and height
-            wDiv = 10
-            hDiv = 8
-        elif difficulty == "Normal":
-            wDiv = 18
-            hDiv = 14
-        elif difficulty == "Schwer":
-            wDiv = 24
-            hDiv = 20
+            tileAmountWidth = 10
+            tileAmountHeight = 8
+        elif w < 600 and h < 500:
+            tileAmountWidth = 18
+            tileAmountHeight = 14
+        elif w > 600 and h > 500:
+            tileAmountWidth = 24
+            tileAmountHeight = 20
         else:
             raise Exception("Invalid difficulty level")
 
-        # pixels per tile in horizontal and vertical direction
-        horTilesW = w/wDiv
-        verTilesH = h/hDiv
-
-        ROI = frame[y:y+h, x:x+w]
+        # calculate the ROI and ensure that only the green area is included
+        ROI = frame[y+1:y+h-1, x+1:x+w-1]
 
         # only necessary for checking purposes
         if dispImg:
@@ -65,4 +60,4 @@ class ScreenRecorder:
             cv2.waitKey(0)
             cv2.destroyAllWindows()
 
-        return ROI
+        return ROI, tileAmountWidth, tileAmountHeight, w, h

@@ -5,3 +5,4 @@
 miscFiles/
 .idea/
 __pycache__
+supportingClasses/__init__.py

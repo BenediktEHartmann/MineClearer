@@ -1,9 +1,12 @@
-import record.screenRecorder as screenRecorder
+from supportingClasses.screenRecorder import ScreenRecorder
+from supportingClasses.tileClassifier import TileClassifier
 
 def main():
-    difficulty = {1: "Einfach", 2: "Mittel", 3: "Schwierig"}
-    recorder = screenRecorder.ScreenRecorder()
-    img = recorder.recordGame(dispImg = True, difficulty = difficulty.get(1))
+    recorder = ScreenRecorder()
+    ROI, tileAmountWidth, tileAmountHeight, ROIwidth, ROIheight = recorder.recordGame(dispImg = False)
+
+    tileClassifier = TileClassifier(ROI, ROIwidth, ROIheight, tileAmountWidth, tileAmountHeight)
+    tileClassifier.classifyTiles()
 
 if __name__ == '__main__':
     main()
