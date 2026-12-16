@@ -1,0 +1,31 @@
+1. Screen recorder 
+	- on-demand ROI screenshots that only capture the board area after each move
+2. Board Calibration & Slicing 
+	- Locate top-left and bottom-right corners of the grid
+	- Divide captured image into an NxM matrix of sub-images, storing the screen center coordinates for each cell
+3. Tile Classifier
+	- convert each cell's sub-image into an internal state representation (unopened, flagged, empty/0, 1 through 8, mined)
+4. Solver Engine
+	- Tier 1 (Single Tile Rules)
+		- If a number equals its count of adjacent unopened tiles, all of them are mines
+		- If a number equals its count of adjacent flags, all other unopened tiles are safe
+	- Tier 2 (Subset/Coupled Constraints)
+		- Compare overlapping neighbors of two adjacent numbers (e.g. 1-2-1 or 1-2 patterns) to deduce the mines and safe tiles that single-tile rules miss
+	- Tier 3 (Global/Backtracking solver)
+		- Group all unopened tiles touching numbers into connected "frontier" components and find all valid mine placements
+		- Any tile that is a mine in 100% of valid configurations is a guaranteed mine; any tile that is a mine in 0% is guaranteed safe
+	- Tier 4 (Probability/Guessing)
+		- If Tier 3 finds no guaranteed moves, use valid configurations to calculate the exact mine probability for each frontier tile, compare it against the remaining-mine density of unrevealed interior, and click the lowest-risk tile
+5. Action Execution & Main Loop
+	- Translate the solvers output into mouse clicks
+	- To make the bot fast, batch all guaranteed safe clicks found in a single pass before taking the next screenshot, rather than re-capturing after every individual click
+
+Need to knows:
+	- Basic Image Processing:
+		- Understanding RGB/HSV color spaces, image cropping and template matching (or pixel-hash comparison) to reliably read the board state without OCR overhead
+	- OS Automation Basics:
+		- How to capture screen buffers programatically, map image coordinates back to absolute screen coordinates (accounting for Windows DPI scaling, which often causes click offsets), and simulate hardware-level  mouse/keyboard events
+	- Constrinat Satisfaction Problems:
+		- Minesweeper is a textbook CSP. Knowing how to model tiles as binary variables (0=safe, 1=mine) and numbers as linear equations allows you to solve Tier2 and Tier3 cleanly using Gaussian eliminiation or recursive backtracking
+	- Basic Combinatorics & Probability:
+		- Needed for the endgame and guessing tier, especially when factoring in the total remaining mine count to solve disconnected regions of the board.
