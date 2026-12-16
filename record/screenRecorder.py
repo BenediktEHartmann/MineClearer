@@ -25,9 +25,10 @@ class ScreenRecorder:
 
         # draw bounding boxes for the play field
         contours = [cv2.boundingRect(c) for c in countours]
-        for cnt in contours:
-            x,y,w,h = cnt
-            cv2.rectangle(frame,(x,y),(x+w,y+h),(0,255,0),2)
+        contours.sort(key=lambda x: x[2]*x[3], reverse=True)
+
+        x,y,w,h = contours[0]
+        cv2.rectangle(frame,(x,y),(x+w,y+h),(0,255,0),2)
 
         if dispImg:
             cv2.namedWindow("Live", cv2.WINDOW_NORMAL)
