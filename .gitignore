@@ -1,0 +1,5 @@
+# automatically created video files
+*.avi
+
+# miscellaneous files
+miscFiles/
