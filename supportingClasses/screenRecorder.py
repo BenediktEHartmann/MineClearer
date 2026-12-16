@@ -48,6 +48,8 @@ class ScreenRecorder:
 
         # calculate the ROI and ensure that only the green area is included
         ROI = frame[y+1:y+h-1, x+1:x+w-1]
+        width = ROI.shape[1]
+        height = ROI.shape[0]
 
         # only necessary for checking purposes
         if dispImg:
@@ -60,4 +62,4 @@ class ScreenRecorder:
             cv2.waitKey(0)
             cv2.destroyAllWindows()
 
-        return ROI, tileAmountWidth, tileAmountHeight, w, h
+        return ROI, tileAmountWidth, tileAmountHeight, width, height
